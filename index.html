@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#68764b">
+  <title>2048 Smart Play</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <a class="brand" href="#" id="brand-home"><span class="mark">2048</span><span>SMART PLAY</span></a>
+    <div class="top-actions">
+      <span id="header-player" class="header-player"></span>
+      <button class="button outline small-button" id="header-menu">Menu</button>
+    </div>
+  </header>
+
+  <!-- WELCOME INTRODUCTION -->
+  <section id="welcome-screen" class="screen welcome-screen hidden">
+    <div class="welcome-card">
+      <p class="eyebrow">YOUR NUMBER PUZZLE ADVENTURE</p>
+      <div class="welcome-logo">2048<span>.</span></div>
+      <h1>Welcome to 2048 Smart Play<span id="welcome-name"></span>!</h1>
+      <p class="welcome-lead">Combine matching numbers, make smart moves and work your way up to the 2048 tile.</p>
+
+      <div class="rules-grid">
+        <article class="rule">
+          <span class="rule-number">01</span>
+          <h3>Move the tiles</h3>
+          <p>Swipe on a phone or use the arrow keys / W, A, S and D on a computer.</p>
+        </article>
+
+        <article class="rule">
+          <span class="rule-number">02</span>
+          <h3>Combine matching numbers</h3>
+          <p>When two tiles with the same number meet, they merge into one tile.</p>
+        </article>
+
+        <article class="rule">
+          <span class="rule-number">03</span>
+          <h3>Make room for new tiles</h3>
+          <p>After each successful move, a new tile (2 or 4) appears.</p>
+        </article>
+
+        <article class="rule">
+          <span class="rule-number">04</span>
+          <h3>Reach 2048</h3>
+          <p>Keep combining tiles until you create 2048. You can continue playing after reaching the goal.</p>
+        </article>
+      </div>
+
+      <div class="welcome-note">
+        <strong>Remember:</strong> The game ends when the board is full and no matching tiles can merge.
+      </div>
+
+      <button id="welcome-continue" class="button primary welcome-button">
+        Continue to Main Menu <span>→</span>
+      </button>
+
+      <p class="tiny-note">You can replay this introduction later from the main menu.</p>
+    </div>
+  </section>
+
+  <!-- MAIN MENU -->
+  <section id="menu-screen" class="screen menu-screen hidden">
+    <div class="menu-card">
+      <p class="eyebrow">READY WHEN YOU ARE</p>
+      <div class="menu-logo">2048<span>.</span></div>
+      <h1>2048 Smart Play</h1>
+      <p class="menu-greeting" id="menu-greeting">Welcome!</p>
+      <p class="muted menu-description">A little planning goes a long way. Ready to make your next move?</p>
+
+      <div class="menu-actions">
+        <button id="continue-game" class="button secondary menu-main-button hidden">▶ Continue Game</button>
+        <button id="new-game" class="button primary menu-main-button">＋ New Game</button>
+        <button id="open-settings" class="button secondary menu-main-button">⚙ Settings</button>
+        <button id="replay-intro" class="button outline menu-main-button">↻ Replay Introduction</button>
+      </div>
+
+      <div class="menu-best">
+        YOUR BEST SCORE <strong id="menu-best">0</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings-screen" class="screen settings-screen hidden">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">MAKE IT YOURS</p>
+        <h1>Settings</h1>
+        <p class="muted">Manage your profile, appearance and game preferences.</p>
+      </div>
+      <button id="settings-back" class="button secondary">← Back</button>
+    </div>
+
+    <div class="settings-grid">
+      <section class="panel settings-panel">
+        <div class="settings-title">
+          <span class="settings-icon">☺</span>
+          <div>
+            <h2>Player profile</h2>
+            <p>Choose the name shown in your game.</p>
+          </div>
+        </div>
+
+        <label class="field-label" for="player-name">Your name</label>
+        <input id="player-name" class="text-input" type="text" maxlength="24" placeholder="Enter your name" autocomplete="name">
+
+        <p class="field-help">Your name will appear in the welcome introduction and game menu.</p>
+
+        <button id="save-name" class="button primary">Save Name</button>
+        <span id="name-feedback" class="inline-feedback" aria-live="polite"></span>
+      </section>
+
+      <section class="panel settings-panel">
+        <div class="settings-title">
+          <span class="settings-icon">◐</span>
+          <div>
+            <h2>Appearance</h2>
+            <p>Choose how 2048 Smart Play looks.</p>
+          </div>
+        </div>
+
+        <label class="field-label" for="theme">Display mode</label>
+
+        <select id="theme" class="settings-select">
+          <option value="system">System default</option>
+          <option value="light">Light mode</option>
+          <option value="dark">Dark mode</option>
+        </select>
+
+        <p class="field-help" id="theme-description">
+          System default follows your device's appearance setting.
+        </p>
+      </section>
+
+      <section class="panel settings-panel">
+        <div class="settings-title">
+          <span class="settings-icon">⌨</span>
+          <div>
+            <h2>Game controls</h2>
+            <p>How to move your tiles.</p>
+          </div>
+        </div>
+
+        <div class="control-instructions">
+          <div>
+            <strong>Computer</strong>
+            <p>Use the arrow keys or W, A, S and D.</p>
+          </div>
+
+          <div>
+            <strong>Android / Mobile</strong>
+            <p>Swipe the game board up, down, left or right.</p>
+          </div>
+        </div>
+
+        <button id="settings-howto" class="button outline">Read the rules</button>
+      </section>
+
+      <section class="panel settings-panel">
+        <div class="settings-title">
+          <span class="settings-icon">✦</span>
+          <div>
+            <h2>Smart Play Lab</h2>
+            <p>Configure the automatic move assistant.</p>
+          </div>
+        </div>
+
+        <p class="settings-copy">Smart Play uses a depth-limited expectimax search. It considers possible moves and random tile spawns, then evaluates the resulting boards.</p>
+
+        <div class="depth-row">
+          <label class="field-label" for="depth">Search depth</label>
+          <strong id="depth-label">3</strong>
+        </div>
+
+        <input id="depth" type="range" min="1" max="4" value="3">
+
+        <p class="field-help">A higher depth looks further ahead but may take longer, especially on a phone.</p>
+
+        <div id="algorithm-status" class="algorithm-status">Algorithm ready.</div>
+      </section>
+    </div>
+
+    <div class="settings-footer">
+      <button id="settings-replay-intro" class="button outline">Replay Welcome Introduction</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game-screen" class="screen game-screen hidden">
+    <div class="game-heading">
+      <div>
+        <p class="eyebrow" id="game-eyebrow">LET'S PLAY</p>
+        <h1>2048<span>.</span></h1>
+        <p class="muted" id="game-greeting">Make your next move count.</p>
+      </div>
+
+      <div class="scores">
+        <div>
+          <small>SCORE</small>
+          <strong id="score">0</strong>
+        </div>
+
+        <div>
+          <small>BEST</small>
+          <strong id="best">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-layout">
+      <section class="play-area panel">
+        <div class="game-toolbar">
+          <span id="status" aria-live="polite">Your move. Good luck!</span>
+
+          <div>
+            <button id="undo" class="button secondary">↶ Undo</button>
+            <button id="restart" class="button primary">Restart</button>
+            <button id="pause-game" class="button outline">Ⅱ Pause</button>
+          </div>
+        </div>
+
+        <div class="board-shell">
+          <div id="board" class="board" role="grid" aria-label="2048 game board"></div>
+
+          <div id="overlay" class="overlay hidden">
+            <h2 id="overlay-title">Game over</h2>
+            <p id="overlay-message"></p>
+            <button id="overlay-action" class="button primary">Play again</button>
+          </div>
+        </div>
+
+        <p class="mobile-tip">Computer: arrow keys or W A S D · Mobile: swipe the board</p>
+
+        <div class="smart-controls">
+          <button id="hint" class="button outline">✦ Smart hint</button>
+          <button id="game-howto" class="button outline">How to play</button>
+          <button id="autoplay" class="button outline">▶ Smart Play: off</button>
+        </div>
+
+        <div class="hint-panel" id="hint-panel" aria-live="polite">
+          Smart hint analyses the current board and suggests a move.
+        </div>
+      </section>
+
+      <aside class="game-side panel">
+        <h2>Game tools</h2>
+        <p>Need a little help? Use Smart Hint for a suggested move, or let Smart Play choose moves automatically.</p>
+
+        <button id="side-settings" class="button secondary full-button">⚙ Settings</button>
+        <button id="side-menu" class="button outline full-button">Main Menu</button>
+
+        <div class="side-tip">
+          <strong>Quick tip</strong>
+          <p>Try to keep your largest tile in one corner and build matching tiles around it.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DIFFICULTY SELECTION -->
+  <div id="difficulty-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="difficulty-title">
+    <section class="modal-card">
+      <button id="difficulty-close" class="modal-close" aria-label="Close">×</button>
+
+      <p class="eyebrow">CHOOSE YOUR CHALLENGE</p>
+      <h2 id="difficulty-title">New Game</h2>
+      <p class="muted">Choose a difficulty to start a fresh board.</p>
+
+      <div class="difficulty-options">
+        <button class="button difficulty-choice" data-difficulty="easy">
+          <strong>Easy</strong>
+          <small>More 4 tiles appear. A gentler game.</small>
+        </button>
+
+        <button class="button difficulty-choice" data-difficulty="medium">
+          <strong>Medium</strong>
+          <small>The standard 2048 experience.</small>
+        </button>
+
+        <button class="button difficulty-choice" data-difficulty="hard">
+          <strong>Hard</strong>
+          <small>Fewer 4 tiles appear. More challenging.</small>
+        </button>
+      </div>
+
+      <button id="difficulty-back" class="button outline full-button">← Back</button>
+    </section>
+  </div>
+
+  <!-- PAUSE MENU -->
+  <div id="pause-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <section class="modal-card">
+      <p class="eyebrow">TAKE A BREAK</p>
+      <h2 id="pause-title">Game Paused</h2>
+      <p class="muted">Your current game is saved. Choose what you want to do next.</p>
+
+      <div class="pause-options">
+        <button id="pause-continue" class="button primary">▶ Continue Game</button>
+        <button id="pause-new" class="button secondary">＋ New Game</button>
+        <button id="pause-menu" class="button outline">Main Menu</button>
+        <button id="pause-settings" class="button outline">⚙ Settings</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- HOW TO PLAY MODAL -->
+  <div id="rules-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <section class="modal-card">
+      <button id="rules-close" class="modal-close" aria-label="Close">×</button>
+
+      <p class="eyebrow">LEARN THE GAME</p>
+      <h2 id="rules-title">How to Play 2048</h2>
+
+      <ol class="rules-list">
+        <li><strong>Move:</strong> Swipe on mobile or use the arrow keys / W, A, S and D on a computer.</li>
+        <li><strong>Merge:</strong> Two tiles with the same number combine into their sum.</li>
+        <li><strong>New tiles:</strong> A new 2 or 4 appears after each successful move.</li>
+        <li><strong>Goal:</strong> Keep merging until you make the 2048 tile. You may continue after that.</li>
+        <li><strong>Game over:</strong> The game ends when there are no empty spaces and no possible merges.</li>
+      </ol>
+
+      <h3>Smart Hint limits</h3>
+      <ul class="rules-list">
+        <li><strong>Easy:</strong> 3 hints per game.</li>
+        <li><strong>Medium:</strong> 2 hints per game.</li>
+        <li><strong>Hard:</strong> 1 hint per game.</li>
+      </ul>
+
+      <h3>Smart Play time limits</h3>
+      <ul class="rules-list">
+        <li><strong>Easy:</strong> 30 seconds per game.</li>
+        <li><strong>Medium:</strong> 20 seconds per game.</li>
+        <li><strong>Hard:</strong> 10 seconds per game.</li>
+      </ul>
+
+      <p class="field-help">
+        Your allowances reset when you start a new game. Pausing or returning to the menu does not restore used time or hints.
+      </p>
+
+      <button id="rules-done" class="button primary full-button">Got it</button>
+    </section>
+  </div>
+
+</main>
+
+<script src="js/game.js"></script>
+</body>
+</html>
